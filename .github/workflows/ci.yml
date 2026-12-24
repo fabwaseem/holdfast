@@ -32,4 +32,4 @@ jobs:
         run: if [ -f scripts/ci-setup.sh ]; then bash scripts/ci-setup.sh; fi
       - run: pnpm build
       - run: pnpm test
-      - run: cargo test --locked --manifest-path "src-tauri/Cargo.toml"
+      - run: cargo test --locked --manifest-path "src-tauri/Cargo.toml" -- --show-output

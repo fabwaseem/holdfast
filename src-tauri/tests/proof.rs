@@ -142,9 +142,19 @@ fn a_folder_windows_wont_open_is_reported() {
     let who = std::env::var("USERNAME").unwrap();
     let acl = |args: &[&str]| assert!(std::process::Command::new("icacls").arg(&dir).args(args).output().unwrap().status.success());
     acl(&["/deny", &format!("{who}:(RD)")]);
+    // Programs with the backup privilege may read it anyway, as on some build machines.
+    let readable = fs::read_dir(&dir).is_ok();
+    println!("readable in spite of the rule: {readable}");
     let r = lab.backup_with(&Job::new());
     acl(&["/remove:d", &who]);
     let r = r.unwrap();
+    if readable {
+        // Then the file has to be in the backup. Leaving it out in silence is the one wrong answer.
+        assert_eq!((r.outcome, r.snapshot.files), (Outcome::Complete, 161), "{:?}", r.issues);
+        lab.restore_to(&r.snapshot.id, "out");
+        assert_same(&lab.source(), &lab.dir.path().join("out/source"));
+        return;
+    }
     assert_eq!(r.outcome, Outcome::Partial);
     assert!(r.issues.iter().any(|i| i.kind == IssueKind::Denied && i.path.contains("private")), "{:?}", r.issues);
 }
