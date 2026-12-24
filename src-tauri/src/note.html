@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>How to get these files back</title><style>
+body { font: 17px/1.55 "Segoe UI", system-ui, sans-serif; color: #17242c; background: #f2f4f3; max-width: 64ch; margin: 48px auto; padding: 0 24px }
+h1 { font: 500 32px/1.2 Georgia, serif; margin: 0 0 12px }
+h2 { font: 500 22px/1.3 Georgia, serif; margin: 36px 0 8px }
+li { margin-bottom: 6px }
+pre { font: 15px/1.6 Consolas, Menlo, monospace; background: #fff; border-left: 4px solid #17242c; padding: 12px 16px; overflow-x: auto }
+.key { border-left: 4px solid #eebc2f; padding-left: 16px }
+@media (prefers-color-scheme: dark) { body { color: #eef1ef; background: #27353e } pre { background: #1d282f; border-color: #eef1ef } }
+</style></head><body>
+<h1>This folder is a backup</h1>
+<p>The files in it are encrypted, so opening them directly shows nothing useful. Please don't move, rename or delete anything here.</p>
+<p class="key"><strong>You need the password.</strong> It was written on a printed page called &ldquo;Recovery sheet&rdquo;. Without it nobody can open this backup.</p>
+
+<h2>With Holdfast</h2>
+<ol>
+<li>Install Holdfast and choose &ldquo;Open an existing backup&rdquo;.</li>
+<li>Pick this folder and type the password.</li>
+<li>Choose a day, then a file or everything, and restore.</li>
+</ol>
+
+<h2>Without Holdfast, on Windows, Mac or Linux</h2>
+<p>The backup uses an open format that the free program <strong>restic</strong> can read. Get it from restic.net, open a terminal in this folder and type:</p>
+<pre>restic -r . snapshots
+restic -r . restore latest --target restored-files</pre>
+<p>The first line lists the days you can go back to. The second puts the newest files in a new folder called &ldquo;restored-files&rdquo;. If this drive is nearly full or failing, use a folder on another drive instead.</p>
+</body></html>

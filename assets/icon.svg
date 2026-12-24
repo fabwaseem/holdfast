@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect x="32" y="32" width="960" height="960" rx="200" fill="#26343d"/>
+  <!-- beam: one wedge of light, thrown to the right -->
+  <path d="M512 372 L992 214 V530 Z" fill="#f4c542" opacity=".28"/>
+  <!-- headland -->
+  <path d="M32 792 L250 756 L330 700 H700 L790 748 L992 772 V792 A200 200 0 0 1 792 992 H232 A200 200 0 0 1 32 792 Z" fill="#141d23"/>
+  <!-- tower -->
+  <path d="M424 470 H600 L648 776 H376 Z" fill="#eef1ee"/>
+  <path d="M411 552 H613 L624 622 H400 Z" fill="#26343d"/>
+  <!-- gallery -->
+  <rect x="384" y="436" width="256" height="40" rx="8" fill="#eef1ee"/>
+  <!-- lamp -->
+  <rect x="436" y="308" width="152" height="128" fill="#f4c542"/>
+  <!-- roof -->
+  <path d="M512 196 L616 308 H408 Z" fill="#eef1ee"/>
+</svg>

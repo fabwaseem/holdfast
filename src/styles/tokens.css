@@ -1,0 +1,280 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Copyright (C) 2026 Waseem Anjum */
+@import "tailwindcss";
+@import "@fontsource-variable/besley";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --ground: #dfe5e6;
+  --page: #f1f4f3;
+  --raised: #ffffff;
+  --sunk: #d2dadc;
+  --line: #bcc7ca;
+  --edge: #6d7e87;
+  --chalk: #1c2830;
+  --chalk-dim: #4b5b64;
+  --lamp: #f2bd2c;
+  --lamp-hover: #ffd04d;
+  --lamp-text: #1c2830;
+  --lamp-ink: #6f5200;
+  --port: #a02c1b;
+  --land: #8b9ea4;
+  --land-far: #b4c1c4;
+  --hover: #1c283012;
+  --press: #1c283026;
+  --lamp-press: #e0aa14;
+  --shade: #1c283055;
+  --add: #d3e6d8;
+  --cut: #f3d8d3;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #222e36;
+  --page: #293740;
+  --raised: #33434d;
+  --sunk: #1b252c;
+  --line: #435560;
+  --edge: #80939d;
+  --chalk: #eef1ec;
+  --chalk-dim: #bcc8cc;
+  --lamp: #f5c842;
+  --lamp-hover: #ffd966;
+  --lamp-text: #1b252c;
+  --lamp-ink: #f5c842;
+  --port: #f39a8b;
+  --land: #5f747f;
+  --land-far: #43555f;
+  --hover: #eef1ec14;
+  --press: #eef1ec2b;
+  --lamp-press: #dcae2b;
+  --shade: #0c1216aa;
+  --add: #2c4a3e;
+  --cut: #57393a;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-ground: var(--ground);
+  --color-page: var(--page);
+  --color-raised: var(--raised);
+  --color-sunk: var(--sunk);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-chalk: var(--chalk);
+  --color-dim: var(--chalk-dim);
+  --color-lamp: var(--lamp);
+  --color-lamp-hover: var(--lamp-hover);
+  --color-lamp-text: var(--lamp-text);
+  --color-lamp-ink: var(--lamp-ink);
+  --color-port: var(--port);
+  --color-land: var(--land);
+  --color-land-far: var(--land-far);
+  --color-hover: var(--hover);
+  --color-press: var(--press);
+  --color-lamp-press: var(--lamp-press);
+  --color-shade: var(--shade);
+  --color-add: var(--add);
+  --color-cut: var(--cut);
+
+  --font-display: "Besley Variable", Georgia, serif;
+  --font-sans: "Atkinson Hyperlegible Next Variable", "Segoe UI", sans-serif;
+
+  --text-small: 12.5px;
+  --text-small--line-height: 17px;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-title: 20px;
+  --text-title--line-height: 26px;
+  --text-status: 30px;
+  --text-status--line-height: 36px;
+
+  --radius-control: 3px;
+  --radius-dialog: 6px;
+  --shadow-float: 0 8px 28px var(--shade);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+  body {
+    background: var(--ground);
+    color: var(--chalk);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: default;
+  }
+  .selectable,
+  input,
+  textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  input[type="radio"] {
+    appearance: none;
+    display: grid;
+    flex-shrink: 0;
+    place-content: center;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--edge);
+    border-radius: 50%;
+    background: var(--raised);
+  }
+  input[type="radio"]:checked {
+    border-color: var(--chalk);
+  }
+  input[type="radio"]:checked::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--chalk);
+  }
+  input[type="search"]::-webkit-search-cancel-button {
+    filter: grayscale(1);
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--lamp-ink);
+    outline-offset: 1px;
+  }
+  ::selection {
+    background: var(--lamp);
+    color: var(--lamp-text);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--edge) transparent;
+  }
+}
+
+@layer components {
+  .pop {
+    transition:
+      opacity 140ms var(--ease-out),
+      transform 140ms var(--ease-out);
+  }
+  .pop[data-starting-style],
+  .pop[data-ending-style] {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  .arrive {
+    animation: arrive 160ms var(--ease-out);
+  }
+  .wait {
+    animation: wait 400ms linear;
+  }
+  .drift {
+    width: 30%;
+    animation: drift 1.6s ease-in-out infinite alternate;
+  }
+  .turn {
+    animation: turn 900ms linear infinite;
+  }
+  .kindle {
+    animation: kindle 200ms var(--ease-out);
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes wait {
+    0%,
+    80% {
+      opacity: 0;
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: translateX(-20%);
+    }
+    to {
+      transform: translateX(260%);
+    }
+  }
+  @keyframes turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes kindle {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* biome-ignore-start lint/complexity/noImportantStyles: has to win over every transition */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+/* biome-ignore-end lint/complexity/noImportantStyles: see above */
+
+/* Windows contrast themes. Drawings and bars take the person's own colours. */
+@media (forced-colors: active) {
+  :root,
+  :root[data-theme="dark"] {
+    --ground: Canvas;
+    --page: Canvas;
+    --raised: Canvas;
+    --sunk: Canvas;
+    --line: CanvasText;
+    --edge: CanvasText;
+    --chalk: CanvasText;
+    --chalk-dim: CanvasText;
+    --lamp: Highlight;
+    --lamp-hover: Highlight;
+    --lamp-press: Highlight;
+    --lamp-text: HighlightText;
+    --lamp-ink: CanvasText;
+    --port: CanvasText;
+    --land: GrayText;
+    --land-far: GrayText;
+  }
+  .bg-lamp,
+  .bg-chalk {
+    forced-color-adjust: none;
+  }
+  [role="tab"][aria-selected="false"] {
+    border-color: Canvas;
+  }
+  .bg-sunk {
+    border: 1px solid CanvasText;
+  }
+  [aria-current="true"],
+  [role="option"].bg-hover {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}
