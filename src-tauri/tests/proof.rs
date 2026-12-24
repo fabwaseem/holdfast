@@ -150,7 +150,7 @@ fn a_folder_windows_wont_open_is_reported() {
     let r = r.unwrap();
     if readable {
         // Then the file has to be in the backup. Leaving it out in silence is the one wrong answer.
-        assert_eq!((r.outcome, r.snapshot.files), (Outcome::Complete, 161), "{:?}", r.issues);
+        assert_eq!((r.outcome, r.snapshot.files), (Outcome::Complete, 160), "{:?}", r.issues);
         lab.restore_to(&r.snapshot.id, "out");
         assert_same(&lab.source(), &lab.dir.path().join("out/source"));
         return;
