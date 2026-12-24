@@ -5,6 +5,8 @@
 <p align="center">Encrypted backup that proves your files come back, and finds the ones that broke.</p>
 
 <p align="center">
+  <a href="https://github.com/fabwaseem/holdfast/actions/workflows/ci.yml"><img src="https://github.com/fabwaseem/holdfast/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="https://github.com/fabwaseem/holdfast/releases/latest"><img src="https://img.shields.io/github/v/release/fabwaseem/holdfast" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-AGPL--3.0--only-blue" alt="Licence: AGPL-3.0-only"></a>
 </p>
 
@@ -40,13 +42,13 @@ Also: an alarm when many files turn into random data within minutes, schedules t
 
 ## Download
 
-There is no release yet. When there is, installers will be on the [releases page](https://github.com/fabwaseem/holdfast/releases):
+Get the installer from the [latest release](https://github.com/fabwaseem/holdfast/releases/latest):
 
 | System | File |
 |---|---|
 | Windows 10 22H2 or 11, 64-bit | `.exe` |
 
-The installers aren't signed, so Windows will warn you. [Installing](docs/INSTALL.md) says what you'll see and how to check a download.
+The installer isn't signed, so Windows will warn you. [Installing](docs/INSTALL.md) says what you'll see and how to check a download.
 
 ## First steps
 

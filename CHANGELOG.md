@@ -2,9 +2,9 @@
 
 This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.1.0] - 2026-12-24
 
-First version, 0.1.0. Not released yet.
+First release, for Windows. Nobody outside the project has tried it yet, so keep another copy of anything that matters.
 
 ### Added
 

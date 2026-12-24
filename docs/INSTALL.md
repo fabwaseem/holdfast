@@ -1,6 +1,6 @@
 # Installing Holdfast
 
-Get the file for your system from the [releases page](https://github.com/fabwaseem/holdfast/releases). There is no release yet.
+Get the installer from the [latest release](https://github.com/fabwaseem/holdfast/releases/latest).
 
 ## Check the download
 
